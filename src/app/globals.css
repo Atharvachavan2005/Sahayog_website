@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Sahayog design system
+   Brand palette is drawn from the society's logo: indigo, crimson, saffron.
+   ========================================================================== */
+
+@theme {
+  --color-ink: #10133a;
+  --color-ink-2: #1b1f52;
+  --color-night: #0b0d2c;
+  --color-indigo: #2e3192;
+  --color-crimson: #d42a2f;
+  --color-crimson-dk: #b11f25;
+  --color-saffron: #ee8a1e;
+  --color-gold: #e7b35a;
+  --color-cream: #faf6ef;
+  --color-sand: #f3ece0;
+  --color-paper: #ffffff;
+  --color-text: #1a1d3f;
+  --color-muted: #5d6180;
+  --color-line: rgb(16 19 58 / 0.1);
+  --color-line-strong: rgb(16 19 58 / 0.18);
+  --color-on-dark: #f4f1ea;
+  --color-on-dark-muted: rgb(244 241 234 / 0.68);
+  --color-line-dark: rgb(244 241 234 / 0.14);
+
+  --font-sans: var(--font-manrope), var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), var(--font-tiro), Georgia, serif;
+
+  --radius-card: 18px;
+  --radius-panel: 28px;
+
+  --shadow-soft: 0 18px 50px -20px rgb(16 19 58 / 0.28);
+  --shadow-deep: 0 40px 90px -30px rgb(16 19 58 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-marquee: marquee 52s linear infinite;
+  --animate-kenburns: kenburns 22s var(--ease-soft) forwards;
+  --animate-cue: cue 2.4s var(--ease-soft) infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    51% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Reusable building blocks ---------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: calc(1240px + 2 * clamp(20px, 4vw, 44px));
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 44px);
+  }
+  .section-y {
+    padding-block: clamp(84px, 10vw, 150px);
+  }
+  .section-y-sm {
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  /* Type */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    background: currentColor;
+  }
+  .eyebrow-light {
+    color: var(--color-gold);
+  }
+  .display {
+    font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .heading {
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.08em;
+    line-height: 0.9;
+  }
+  .lead {
+    font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .lead-light {
+    color: var(--color-on-dark-muted);
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons: a colour layer slides up on hover */
+  .btn {
+    --btn-bg: var(--color-crimson);
+    --btn-fg: #fff;
+    --btn-hover: var(--color-crimson-dk);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 54px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      color 0.4s var(--ease-soft),
+      box-shadow 0.4s var(--ease-soft);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-hover);
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn:hover {
+    box-shadow: 0 14px 30px -12px rgb(212 42 47 / 0.6);
+  }
+  .btn svg {
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+  .btn-light {
+    --btn-bg: #fff;
+    --btn-fg: var(--color-ink);
+    --btn-hover: var(--color-sand);
+  }
+  .btn-light:hover {
+    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.4);
+  }
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: #fff;
+    --btn-hover: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+  }
+  .btn-ghost:hover {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px #fff;
+  }
+  .btn-outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink);
+    --btn-hover: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+  }
+  .btn-outline:hover {
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+
+  /* Text link with a drawn underline */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    padding-bottom: 4px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
+    transition:
+      background-size 0.5s var(--ease-out-expo),
+      color 0.3s;
+  }
+  .link-arrow:hover {
+    background-size: 100% 1.5px;
+    color: var(--color-crimson);
+  }
+  .link-arrow svg {
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--color-paper);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .card-lift {
+    transition:
+      transform 0.6s var(--ease-out-expo),
+      box-shadow 0.6s var(--ease-out-expo);
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      var(--shadow-soft);
+  }
+
+  /* Tick list */
+  .checklist {
+    display: grid;
+    gap: 14px;
+  }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 14px;
+    align-items: start;
+    line-height: 1.55;
+  }
+  .checklist li::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: rgb(212 42 47 / 0.1)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d42a2f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / 12px no-repeat;
+  }
+
+  .checklist-gold li::before {
+    background-color: rgb(231 179 90 / 0.16);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7b35a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+
+  /* Masked headline lines (animated with Motion) */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-mask > span {
+    display: inline-block;
+  }
+
+  /* Glass surfaces on photography */
+  .glass {
+    background: rgb(14 16 50 / 0.55);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Decorative concentric rings used on dark panels */
+  .rings::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    right: -200px;
+    top: -200px;
+    border-radius: 50%;
+    border: 1px solid rgb(231 179 90 / 0.22);
+    box-shadow:
+      0 0 0 50px rgb(231 179 90 / 0.035),
+      0 0 0 100px rgb(231 179 90 / 0.025);
+    pointer-events: none;
+  }
+
+  /* Form controls */
+  .field-input {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-paper);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 4px rgb(46 49 146 / 0.1);
+  }
+  .field-select {
+    appearance: none;
+    padding-right: 44px;
+    background: var(--color-paper)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310133a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+      right 16px center / 18px no-repeat;
+  }
+  textarea.field-input {
+    height: auto;
+    min-height: 130px;
+    padding: 14px 18px;
+    resize: vertical;
+  }
+  .field-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  /* Rich text inside chat bubbles */
+  .chat-rich p + p,
+  .chat-rich p + ul,
+  .chat-rich ul + p {
+    margin-top: 8px;
+  }
+  .chat-rich ul {
+    display: grid;
+    gap: 4px;
+  }
+  .chat-rich li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .chat-rich li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.7em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-crimson);
+  }
+  .chat-rich a {
+    color: var(--color-crimson);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .chat-rich b {
+    color: var(--color-ink);
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Marathi typography ----------
+   Devanagari letters hang from a continuous headline (shirorekha) and carry
+   marks above and below, so it needs zero tracking and taller line-heights. */
+html:lang(mr) body * {
+  letter-spacing: 0 !important;
+}
+html:lang(mr) :is(h1, h2, h3, h4) {
+  line-height: 1.32 !important;
+}
+html:lang(mr) .display {
+  line-height: 1.22;
+}
+html:lang(mr) .accent {
+  line-height: 1.15;
+  font-size: 1em;
+}
+html:lang(mr) .line-mask {
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+html:lang(mr) :is(.eyebrow, .kicker) {
+  font-size: 14px;
+}
+html:lang(mr) .lead {
+  line-height: 1.75;
+}
+html:lang(mr) body {
+  line-height: 1.75;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
