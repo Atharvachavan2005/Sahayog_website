@@ -1,7 +1,7 @@
 import type { Icon } from "@phosphor-icons/react";
 import { BuildingsIcon, EnvelopeSimpleIcon, PhoneIcon, UserCircleIcon } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/motion/Reveal";
-import SectionHead, { Accent, accented } from "@/components/ui/SectionHead";
+import SectionHead, { accented } from "@/components/ui/SectionHead";
 import PageHero from "@/components/sections/PageHero";
 import BranchGrid from "@/components/sections/BranchGrid";
 import ContactForm from "@/components/sections/ContactForm";
@@ -29,7 +29,7 @@ const COPY = {
       "योजना, कर्ज किंवा खात्याबद्दल प्रश्न आहेत? कुरार येथील मुख्य कार्यालयातील आमची टीम आनंदाने मदत करेल."
     ),
     headOffice: t("Head Office", "मुख्य कार्यालय"),
-    landline: t("Office landline", "कार्यालय फोन"),
+    landline: t("Office phone", "कार्यालय फोन"),
     chief: t("Chief Manager", "मुख्य व्यवस्थापक"),
     email: t("Email", "ईमेल"),
     registered: t("Registered office", "नोंदणीकृत कार्यालय"),
@@ -62,7 +62,7 @@ export default function ContactView({ lang }: { lang: Lang }) {
         crumb={c.crumb}
         image="/img/photos/mumbai-night.webp"
         imagePosition="50% 65%"
-        lines={[c.hero[0], <Accent key="l2" gold>{c.hero[1]}</Accent>]}
+        title={accented([`${c.hero[0]} `, c.hero[1]])}
         lead={c.heroLead}
       />
 
@@ -73,35 +73,28 @@ export default function ContactView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="enquiry" className="section-y scroll-mt-24 bg-paper" aria-labelledby="contact-title">
+      <section id="enquiry" className="section-y bg-cream" aria-labelledby="contact-title">
         <div className="container-x grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="grid gap-6">
-            <Reveal>
-              <span className="eyebrow">{c.contact.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="contact-title" className="heading text-ink">
-                {accented(c.contact.title)}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="lead">{c.contact.lead}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <div className="mt-2 grid border-t border-line">
+          <Reveal className="grid min-w-0 gap-5">
+            <span className="eyebrow">{c.contact.eyebrow}</span>
+            <h2 id="contact-title" className="heading text-ink">
+              {accented(c.contact.title)}
+            </h2>
+            <p className="lead">{c.contact.lead}</p>
+              <div className="card mt-1 grid px-5">
                 {lines.map(({ icon: IconCmp, label, value, href }) => {
                   const inner = (
                     <>
-                      <span className="grid size-12 place-items-center rounded-full bg-cream text-crimson shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors group-hover:bg-crimson group-hover:text-white">
-                        <IconCmp size={20} weight="duotone" />
+                      <span className="grid size-12 place-items-center rounded-full bg-tint text-indigo">
+                        <IconCmp size={24} weight="fill" />
                       </span>
                       <span>
-                        <small className="block text-[12.5px] font-bold uppercase tracking-[0.08em] text-muted">{label}</small>
-                        <b className="tnum break-words text-[16.5px] text-ink">{value}</b>
+                        <small className="block text-[15px] font-semibold text-muted">{label}</small>
+                        <b className="tnum text-[18px] [overflow-wrap:anywhere] text-ink group-hover:text-crimson">{value}</b>
                       </span>
                     </>
                   );
-                  const cls = "group grid grid-cols-[48px_1fr] items-center gap-4 border-b border-line py-5";
+                  const cls = "group grid grid-cols-[48px_1fr] items-center gap-4 border-b border-line py-4 last:border-b-0";
                   return href ? (
                     <a key={label} href={href} className={cls}>
                       {inner}
@@ -113,11 +106,8 @@ export default function ContactView({ lang }: { lang: Lang }) {
                   );
                 })}
               </div>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
-            <ContactForm />
           </Reveal>
+          <ContactForm />
         </div>
       </section>
     </>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PaperPlaneRightIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, PaperPlaneRightIcon } from "@phosphor-icons/react";
 import { getSite } from "@/data/site";
 import { getUi } from "@/i18n/ui";
 import { useLang } from "@/i18n/useLang";
-
+import { fmtPhone, telHref } from "@/lib/utils";
 
 /**
  * There is no server behind this static site, so the form composes an email
@@ -15,6 +15,7 @@ export default function ContactForm() {
   const lang = useLang();
   const f = getUi(lang).form;
   const site = getSite(lang);
+  const phone = site.branches[0].phones[0];
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -37,11 +38,11 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-5 rounded-[var(--radius-panel)] bg-paper p-[clamp(28px,4vw,48px)] shadow-[inset_0_0_0_1px_var(--color-line),var(--shadow-soft)]"
+      className="card grid gap-5 p-[clamp(20px,4vw,40px)] shadow-[var(--shadow-soft)]"
     >
       <div>
-        <h3 className="text-[1.5rem] font-bold tracking-[-0.02em] text-ink">{f.title}</h3>
-        <p className="mt-1 text-[14.5px] text-muted">{f.sub}</p>
+        <h3 className="text-[1.5rem] font-extrabold text-ink">{f.title}</h3>
+        <p className="mt-1 text-[16px] text-muted">{f.sub}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={f.name} htmlFor="f-name">
@@ -71,19 +72,27 @@ export default function ContactForm() {
       <Field label={f.message} htmlFor="f-message">
         <textarea id="f-message" name="message" required className="field-input" placeholder={f.placeholder} />
       </Field>
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn">
-          {f.send} <PaperPlaneRightIcon size={18} weight="bold" />
-        </button>
-        {sent && <span className="text-[14px] text-muted">{f.sent}</span>}
-      </div>
+      <button type="submit" className="btn w-full sm:w-fit">
+        {f.send} <PaperPlaneRightIcon size={20} weight="fill" />
+      </button>
+      {sent && (
+        <p role="status" className="flex items-start gap-3 rounded-[10px] bg-[#1d8a4a]/10 px-4 py-3 text-[16px] text-ink">
+          <CheckCircleIcon size={24} weight="fill" className="mt-0.5 shrink-0 text-[#1d8a4a]" />
+          <span>
+            {f.sent}{" "}
+            <a href={telHref(phone)} className="tnum font-bold text-indigo underline">
+              {fmtPhone(phone)}
+            </a>
+          </span>
+        </p>
+      )}
     </form>
   );
 }
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-2.5">
+    <div className="grid gap-2">
       <label htmlFor={htmlFor} className="field-label">
         {label}
       </label>

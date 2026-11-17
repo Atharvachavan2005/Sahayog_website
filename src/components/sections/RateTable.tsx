@@ -13,7 +13,7 @@ export default function RateTable({ cols, rows }: { cols: string[]; rows: string
               <th
                 key={c}
                 scope="col"
-                className="border-b border-line bg-cream px-4 py-[18px] text-[11px] font-bold uppercase tracking-[0.08em] text-muted sm:px-6 sm:text-[12px] sm:tracking-[0.1em]"
+                className="border-b border-line bg-tint px-4 py-3.5 text-[15px] font-bold text-indigo sm:px-6 sm:text-[16px]"
               >
                 {c}
               </th>
@@ -24,15 +24,15 @@ export default function RateTable({ cols, rows }: { cols: string[]; rows: string
           {rows.map((r) => {
             const seniorRow = /senior|ज्येष्ठ/i.test(r[0]);
             return (
-              <tr key={r.join()} className="transition-colors hover:bg-cream/70 [&:last-child>td]:border-b-0">
+              <tr key={r.join()} className="even:bg-cream [&:last-child>td]:border-b-0">
                 {r.map((cell, i) => {
                   const isRate = i > 0 && /%|₹/.test(cell) && cell.length < 14;
                   return (
                     <td
                       key={i}
                       className={cn(
-                        "border-b border-line px-4 py-[18px] text-[14.5px] font-semibold text-ink sm:px-6 sm:text-[15.5px]",
-                        isRate && "text-[1.15rem] font-bold tracking-[-0.02em] sm:text-[1.3rem]",
+                        "border-b border-line px-4 py-4 text-[16px] font-semibold text-ink sm:px-6 sm:text-[17px]",
+                        isRate && "text-[1.2rem] font-extrabold sm:text-[1.35rem]",
                         isRate && (i === seniorCol || seniorRow) && "text-crimson"
                       )}
                     >

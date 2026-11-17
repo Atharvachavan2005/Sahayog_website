@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { ImageReveal, Reveal } from "@/components/motion/Reveal";
+import { PhoneIcon } from "@phosphor-icons/react/ssr";
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowLink, ButtonLink } from "@/components/ui/Buttons";
 import SectionHead, { accented } from "@/components/ui/SectionHead";
 import HomeHero from "@/components/sections/HomeHero";
-import RateTicker from "@/components/sections/RateTicker";
+import QuickLinks from "@/components/sections/QuickLinks";
+import RateSummary from "@/components/sections/RateSummary";
 import Stats from "@/components/sections/Stats";
-import DepositCards from "@/components/sections/DepositCards";
-import SeniorBand from "@/components/sections/SeniorBand";
-import LoanBento from "@/components/sections/LoanBento";
+import LoanCards from "@/components/sections/LoanCards";
 import WhyUs from "@/components/sections/WhyUs";
 import BranchGrid from "@/components/sections/BranchGrid";
 import CtaBand from "@/components/sections/CtaBand";
@@ -26,8 +26,6 @@ const COPY = {
     ),
   },
   about: {
-    stamp: t("Since 1985", "1985 पासून"),
-    stampSub: t("41 years of co-operative banking", "सहकारी पतसेवेची 41 वर्षे"),
     eyebrow: t("Who we are", "आमची ओळख"),
     title: [t("A society of its members, ", "सभासदांची, "), t("for", "सभासदांसाठी"), t(" its members.", " संस्था.")],
     lead: t(
@@ -41,17 +39,16 @@ const COPY = {
       t("Own premises at Malwani and Charkop", "मालवणी व चारकोप येथे स्वमालकीच्या जागा"),
     ],
     link: t("Read our story", "आमची वाटचाल वाचा"),
-    alt1: t("A young family smiling together outdoors", "हसतमुख तरुण कुटुंब"),
-    alt2: t("A grandfather and grandson smiling together", "आजोबा आणि नातू"),
+    photoAlt: t("Directors felicitating members at the society’s 40th Annual General Meeting", "संस्थेच्या 40 व्या वार्षिक सर्वसाधारण सभेत सभासदांचा सत्कार"),
+    photoCaption: t("Our members and directors at the 40th Annual General Meeting", "40 व्या वार्षिक सर्वसाधारण सभेत आमचे सभासद व संचालक"),
   },
   deposits: {
-    eyebrow: t("Deposit schemes", "ठेव योजना"),
-    title: [t("Rates that make your savings ", "तुमच्या बचतीला "), t("work harder.", "अधिक बळ"), t("", " देणारे व्याजदर.")],
+    eyebrow: t("Deposit interest rates", "ठेव व्याजदर"),
+    title: [t("Our ", "आमचे "), t("current", "सध्याचे"), t(" interest rates", " व्याजदर")],
     lead: t(
       "From monthly income for retirees to a deposit that doubles your money — choose the scheme that fits your goal.",
       "निवृत्तांसाठी मासिक उत्पन्नापासून पैसे दुप्पट करणाऱ्या ठेवीपर्यंत — तुमच्या उद्दिष्टाला साजेशी योजना निवडा."
     ),
-    link: t("See all deposit schemes", "सर्व ठेव योजना पहा"),
   },
   loans: {
     eyebrow: t("Loans", "कर्ज योजना"),
@@ -103,91 +100,52 @@ export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <HomeHero lang={lang} />
-      <RateTicker lang={lang} />
+      <QuickLinks lang={lang} />
+
+      {/* Rates */}
+      <section className="section-y bg-cream" aria-labelledby="dep-title">
+        <div className="container-x">
+          <SectionHead id="dep-title" eyebrow={c.deposits.eyebrow} title={accented(c.deposits.title)} lead={c.deposits.lead} />
+          <RateSummary lang={lang} />
+        </div>
+      </section>
 
       {/* At a glance */}
       <section className="section-y-sm" aria-labelledby="glance-title">
         <div className="container-x">
-          <SectionHead
-            id="glance-title"
-            eyebrow={c.glance.eyebrow}
-            title={accented(c.glance.title)}
-            lead={c.glance.lead}
-            className="mb-[clamp(36px,4vw,56px)]"
-          />
+          <SectionHead id="glance-title" eyebrow={c.glance.eyebrow} title={accented(c.glance.title)} lead={c.glance.lead} />
           <Stats lang={lang} />
         </div>
       </section>
 
       {/* Who we are */}
-      <section className="section-y bg-paper">
-        <div className="container-x grid items-center gap-[clamp(40px,6vw,96px)] lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative pb-[12%]">
-            <ImageReveal className="relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)] bg-sand">
-              <Image src="/img/photos/family.webp" alt={c.about.alt1} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-            </ImageReveal>
-            <Reveal
-              delay={0.2}
-              className="absolute left-[22px] top-[22px] grid rounded-[14px] bg-white/92 px-[18px] py-3.5 leading-[1.2] text-ink shadow-sm backdrop-blur-md"
-            >
-              <b className="text-[28px] tracking-[-0.03em]">{c.about.stamp}</b>
-              <span className="text-[12.5px] font-semibold text-muted">{c.about.stampSub}</span>
-            </Reveal>
-            <Reveal
-              delay={0.35}
-              className="absolute bottom-0 right-[-4%] aspect-[4/5] w-[46%] overflow-hidden rounded-[var(--radius-card)] border-[6px] border-paper shadow-[var(--shadow-deep)]"
-            >
-              <Image src="/img/photos/generations.webp" alt={c.about.alt2} fill sizes="(min-width: 1024px) 25vw, 45vw" className="object-cover" />
-            </Reveal>
-          </div>
+      <section className="section-y bg-cream">
+        <div className="container-x grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-2">
+          <Reveal>
+            <figure className="overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white shadow-[var(--shadow-soft)]">
+              <div className="relative aspect-[4/3] bg-sand">
+                <Image src="/img/agm/agm-4.webp" alt={c.about.photoAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="px-5 py-3.5 text-[16px] font-semibold text-muted">{c.about.photoCaption}</figcaption>
+            </figure>
+          </Reveal>
 
-          <div className="grid gap-6">
-            <Reveal>
-              <span className="eyebrow">{c.about.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="heading text-ink">{accented(c.about.title)}</h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="lead">{c.about.lead}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <ul className="checklist">
-                {c.about.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <ArrowLink href={lp(lang, "/about/")}>{c.about.link}</ArrowLink>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Deposits */}
-      <section className="section-y" aria-labelledby="dep-title">
-        <div className="container-x">
-          <SectionHead
-            id="dep-title"
-            eyebrow={c.deposits.eyebrow}
-            title={accented(c.deposits.title)}
-            lead={c.deposits.lead}
-            aside={<ArrowLink href={lp(lang, "/deposits/")}>{c.deposits.link}</ArrowLink>}
-          />
-          <DepositCards lang={lang} ids={["vishesh", "pension", "special", "rd", "damduppat", "cash"]} />
-        </div>
-      </section>
-
-      {/* Senior citizens */}
-      <section className="section-y bg-paper">
-        <div className="container-x">
-          <SeniorBand lang={lang} />
+          <Reveal className="grid gap-5">
+            <span className="eyebrow">{c.about.eyebrow}</span>
+            <h2 className="heading text-ink">{accented(c.about.title)}</h2>
+            <p className="lead">{c.about.lead}</p>
+            <ul className="checklist">
+              {c.about.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <ArrowLink href={lp(lang, "/about/")}>{c.about.link}</ArrowLink>
+          </Reveal>
         </div>
       </section>
 
       {/* Loans */}
-      <section className="section-y bg-sand" aria-labelledby="loan-title">
+      <section className="section-y" aria-labelledby="loan-title">
         <div className="container-x">
           <SectionHead
             id="loan-title"
@@ -196,30 +154,28 @@ export default function HomeView({ lang }: { lang: Lang }) {
             lead={c.loans.lead}
             aside={<ArrowLink href={lp(lang, "/loans/")}>{c.loans.link}</ArrowLink>}
           />
-          <LoanBento lang={lang} />
-        </div>
-      </section>
-
-      {/* Why Sahayog */}
-      <section className="section-y bg-ink text-on-dark" aria-labelledby="why-title">
-        <div className="container-x">
-          <SectionHead dark id="why-title" eyebrow={c.why.eyebrow} title={accented(c.why.title)} lead={c.why.lead} />
-          <WhyUs lang={lang} />
+          <LoanCards lang={lang} />
         </div>
       </section>
 
       {/* Calculator */}
-      <section id="calculator" className="section-y scroll-mt-24 bg-paper" aria-labelledby="calc-title">
+      <section id="calculator" className="section-y bg-cream" aria-labelledby="calc-title">
         <div className="container-x">
           <SectionHead align="center" id="calc-title" eyebrow={c.calc.eyebrow} title={accented(c.calc.title)} lead={c.calc.lead} />
-          <Reveal>
-            <DepositCalculator />
-          </Reveal>
+          <DepositCalculator />
+        </div>
+      </section>
+
+      {/* Why Sahayog */}
+      <section className="section-y" aria-labelledby="why-title">
+        <div className="container-x">
+          <SectionHead id="why-title" eyebrow={c.why.eyebrow} title={accented(c.why.title)} lead={c.why.lead} />
+          <WhyUs lang={lang} />
         </div>
       </section>
 
       {/* Branches */}
-      <section className="section-y" aria-labelledby="br-title">
+      <section className="section-y bg-cream" aria-labelledby="br-title">
         <div className="container-x">
           <SectionHead id="br-title" eyebrow={c.branches.eyebrow} title={accented(c.branches.title)} lead={c.branches.lead} />
           <BranchGrid lang={lang} />
@@ -233,7 +189,8 @@ export default function HomeView({ lang }: { lang: Lang }) {
         actions={
           <>
             <ButtonLink href={telHref(mainPhone)}>
-              {c.cta.call} {fmtPhone(mainPhone)}
+              <PhoneIcon size={20} weight="fill" />
+              {c.cta.call} <span className="tnum">{fmtPhone(mainPhone)}</span>
             </ButtonLink>
             <ButtonLink href={lp(lang, "/contact/#enquiry")} variant="ghost">
               {c.cta.enquiry}

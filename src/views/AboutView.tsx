@@ -1,12 +1,13 @@
 import Image from "next/image";
-import { Counter, ImageReveal, Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Buttons";
-import SectionHead, { Accent, accented } from "@/components/ui/SectionHead";
+import SectionHead, { accented } from "@/components/ui/SectionHead";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import Gallery from "@/components/sections/Gallery";
 import { getSite } from "@/data/site";
 import { localize, lp, t, type Lang } from "@/i18n";
+import { inr } from "@/lib/utils";
 
 const COPY = {
   crumb: t("About Us", "आमच्याविषयी"),
@@ -150,7 +151,7 @@ export default function AboutView({ lang }: { lang: Lang }) {
         lang={lang}
         crumb={c.crumb}
         image="/img/photos/mumbai-towers.webp"
-        lines={[c.hero[0], <Accent key="a" gold>{c.hero[1]}</Accent>]}
+        title={accented([`${c.hero[0]} `, c.hero[1]])}
         lead={c.heroLead}
       />
 
@@ -162,29 +163,29 @@ export default function AboutView({ lang }: { lang: Lang }) {
               <Reveal>
                 <span className="eyebrow">{c.story.eyebrow}</span>
               </Reveal>
-              <Reveal delay={0.05}>
+              <Reveal>
                 <h2 className="heading text-ink">{accented(c.story.title)}</h2>
               </Reveal>
-              <Reveal delay={0.1}>
+              <Reveal>
                 <p className="lead">
                   {c.story.p1} ({c.story.reg} {site.regNo})
                 </p>
               </Reveal>
-              <Reveal delay={0.15}>
+              <Reveal>
                 <p className="text-muted">{c.story.p2}</p>
               </Reveal>
             </div>
-            <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] bg-sand">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] bg-sand">
               <Image src="/img/photos/generations.webp" alt={c.story.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </ImageReveal>
+            </div>
           </div>
 
           <div className="mt-[clamp(56px,7vw,96px)] grid gap-[18px] md:grid-cols-2 lg:grid-cols-4">
-            {c.milestones.map((m, i) => (
-              <Reveal key={m.k} delay={i * 0.06} className="grid gap-2 border-t-2 border-ink pt-[22px]">
-                <b className="text-[13px] font-extrabold uppercase tracking-[0.1em] text-crimson">{m.k}</b>
-                <h3 className="text-[1.15rem] font-bold tracking-[-0.015em] text-ink">{m.t}</h3>
-                <p className="text-[15px] text-muted">{m.d}</p>
+            {c.milestones.map((m) => (
+              <Reveal key={m.k} className="card grid content-start gap-1.5 border-t-4 border-t-indigo p-6">
+                <b className="tnum text-[1.7rem] font-extrabold leading-tight text-crimson">{m.k}</b>
+                <h3 className="text-[1.15rem] font-extrabold text-ink">{m.t}</h3>
+                <p className="text-[16px] text-muted">{m.d}</p>
               </Reveal>
             ))}
           </div>
@@ -192,67 +193,63 @@ export default function AboutView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Chairman */}
-      <section id="chairman" className="section-y scroll-mt-24" aria-labelledby="chair-title">
+      <section id="chairman" className="section-y bg-cream" aria-labelledby="chair-title">
         <div className="container-x grid items-center gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.75fr_1.25fr]">
-          <ImageReveal className="relative aspect-[4/4.6] w-full max-w-[440px] overflow-hidden rounded-[var(--radius-panel)] bg-gradient-to-br from-[#f7b733] to-[#ee6b1e]">
+          <div className="relative aspect-[4/4.6] w-full max-w-[440px] overflow-hidden rounded-[var(--radius-panel)] bg-sand">
             <Image src={`/img/board/${chairman.img}.webp`} alt={chairman.name} fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover" />
-            <div className="absolute inset-x-4 bottom-4 grid rounded-[14px] bg-ink/85 px-[18px] py-4 leading-[1.3] text-white backdrop-blur-md">
-              <b className="text-[16px]">{chairman.name}</b>
-              <span className="text-[13px] font-semibold text-gold">{chairman.role}</span>
+            <div className="absolute inset-x-3 bottom-3 grid rounded-[10px] bg-white px-4 py-3 leading-snug shadow">
+              <b className="text-[17px] text-ink">{chairman.name}</b>
+              <span className="text-[15px] font-semibold text-crimson">{chairman.role}</span>
             </div>
-          </ImageReveal>
+          </div>
 
           <div className="grid gap-[22px]">
             <Reveal>
               <span className="eyebrow">{c.chair.eyebrow}</span>
             </Reveal>
-            <Reveal delay={0.05}>
+            <Reveal>
               <h2 id="chair-title" className="heading text-ink">
                 {accented(c.chair.title)}
               </h2>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-[clamp(1.2rem,1.8vw,1.45rem)] font-medium leading-[1.5] text-ink">{c.chair.p1}</p>
+            <Reveal>
+              <p className="text-[clamp(1.15rem,1.6vw,1.3rem)] font-semibold leading-[1.55] text-ink">{c.chair.p1}</p>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal>
               <p className="text-muted">{c.chair.p2}</p>
             </Reveal>
-            <Reveal delay={0.14}>
+            <Reveal>
               <p className="text-muted">{c.chair.p3}</p>
             </Reveal>
-            <Reveal delay={0.16}>
+            <Reveal>
               <p className="text-muted">{c.chair.p4}</p>
             </Reveal>
-            <Reveal delay={0.2}>
-              <span className="font-serif text-[1.8rem] italic leading-none text-ink">{c.chair.sign}</span>
-              <p className="mt-1.5 text-[14px] text-muted">{c.chair.jai}</p>
+            <Reveal>
+              <b className="text-[1.3rem] text-ink">— {c.chair.sign}</b>
+              <p className="mt-1 text-[16px] text-muted">{c.chair.jai}</p>
             </Reveal>
           </div>
         </div>
       </section>
 
       {/* Financials */}
-      <section id="financials" className="section-y scroll-mt-24 bg-ink text-on-dark" aria-labelledby="fin-title">
+      <section id="financials" className="section-y" aria-labelledby="fin-title">
         <div className="container-x">
-          <SectionHead dark id="fin-title" eyebrow={c.fin.eyebrow} title={accented(c.fin.title)} lead={c.fin.lead} />
-          <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-4">
-            {c.fin.items.map((f, i) => (
-              <Reveal
-                key={f.label}
-                delay={(i % 4) * 0.06}
-                className="grid gap-2 rounded-[var(--radius-card)] bg-white/5 px-[26px] py-7 shadow-[inset_0_0_0_1px_var(--color-line-dark)]"
-              >
-                <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-on-dark-muted">{f.label}</span>
-                <span className="text-[clamp(2rem,3vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white">
+          <SectionHead id="fin-title" eyebrow={c.fin.eyebrow} title={accented(c.fin.title)} lead={c.fin.lead} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.fin.items.map((f) => (
+              <Reveal key={f.label} className="card grid content-start gap-1.5 p-6">
+                <span className="text-[16px] font-bold text-muted">{f.label}</span>
+                <span className="tnum text-[clamp(1.8rem,2.8vw,2.3rem)] font-extrabold leading-tight text-ink">
                   {f.pre}
-                  <Counter to={f.to} decimals={f.dec} />
-                  <small className="ml-1 text-[0.48em] tracking-normal text-gold">
+                  {inr(f.to, f.dec)}
+                  <small className="ml-1 text-[0.6em] font-bold text-crimson">
                     {f.unit === "cr" ? c.fin.cr : f.unit === "lakh" ? c.fin.lakh : f.unit}
                   </small>
                 </span>
-                <span className="text-[13.5px] text-on-dark-muted">
+                <span className="text-[15px] text-muted">
                   {f.note}
-                  {f.up && <b className="ml-1.5 font-bold text-[#8fdcaa]">{f.up}</b>}
+                  {f.up && <b className="ml-1.5 font-bold text-[#1d8a4a]">▲ {f.up}</b>}
                 </span>
               </Reveal>
             ))}
@@ -261,25 +258,25 @@ export default function AboutView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Board */}
-      <section id="board" className="section-y scroll-mt-24 bg-paper" aria-labelledby="board-title">
+      <section id="board" className="section-y bg-cream" aria-labelledby="board-title">
         <div className="container-x">
           <SectionHead id="board-title" eyebrow={c.board.eyebrow} title={accented(c.board.title)} lead={c.board.lead} />
           <div className="grid grid-cols-2 gap-x-[18px] gap-y-7 md:grid-cols-3 lg:grid-cols-4">
-            {board.map((p, i) => (
-              <Reveal key={p.name} delay={(i % 4) * 0.07}>
-                <figure className="group grid gap-3.5">
-                  <div className="relative aspect-[4/4.6] overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-[#f7b733] to-[#ee6b1e]">
+            {board.map((p) => (
+              <Reveal key={p.name}>
+                <figure className="grid gap-3">
+                  <div className="relative aspect-[4/4.6] overflow-hidden rounded-[var(--radius-card)] bg-sand">
                     <Image
                       src={`/img/board/${p.img}.webp`}
                       alt={p.name}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover saturate-[0.92] transition-[transform,filter] duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:saturate-105"
+                      className="object-cover"
                     />
                   </div>
                   <figcaption>
-                    <div className="text-[1.04rem] font-bold leading-[1.3] tracking-[-0.01em] text-ink">{p.name}</div>
-                    <div className="mt-0.5 text-[13.5px] font-semibold text-crimson">{p.role}</div>
+                    <div className="text-[17px] font-bold leading-snug text-ink">{p.name}</div>
+                    <div className="mt-0.5 text-[15px] font-semibold text-crimson">{p.role}</div>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -289,24 +286,24 @@ export default function AboutView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Team */}
-      <section id="team" className="section-y scroll-mt-24" aria-labelledby="team-title">
+      <section id="team" className="section-y" aria-labelledby="team-title">
         <div className="container-x">
           <SectionHead id="team-title" eyebrow={c.team.eyebrow} title={accented(c.team.title)} lead={c.team.lead} />
           <div className="grid border-t border-line md:grid-cols-2 md:gap-x-12 lg:grid-cols-3">
             {site.staff.map((s, i) => (
-              <Reveal key={s.name} delay={(i % 3) * 0.07} className="flex items-center gap-[18px] border-b border-line py-[22px]">
+              <Reveal key={s.name} className="flex items-center gap-[18px] border-b border-line py-[22px]">
                 <span
                   aria-hidden="true"
                   className={
                     "grid size-[52px] shrink-0 place-items-center rounded-full text-[16px] font-bold tracking-[0.02em] " +
-                    (i === 0 ? "bg-crimson text-white" : "bg-ink text-gold")
+                    (i === 0 ? "bg-crimson text-white" : "bg-indigo text-white")
                   }
                 >
                   {initials(s.name)}
                 </span>
                 <div>
                   <div className="font-bold leading-[1.3] text-ink">{s.name}</div>
-                  <div className="text-[14px] text-muted">{s.role}</div>
+                  <div className="text-[16px] text-muted">{s.role}</div>
                 </div>
               </Reveal>
             ))}
@@ -315,7 +312,7 @@ export default function AboutView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Auditors & bankers */}
-      <section className="section-y-sm bg-sand">
+      <section className="section-y-sm bg-cream">
         <div className="container-x grid gap-[18px] lg:grid-cols-2">
           <Reveal className="card grid content-start gap-4 px-[30px] py-8">
             <span className="eyebrow">{c.audit.auditors}</span>
@@ -327,17 +324,17 @@ export default function AboutView({ lang }: { lang: Lang }) {
                 [c.audit.loansDir, c.audit.loansDirValue],
               ].map(([dt, dd]) => (
                 <div key={dt} className="grid gap-0.5">
-                  <dt className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-muted">{dt}</dt>
+                  <dt className="text-[15px] font-bold text-muted">{dt}</dt>
                   <dd className="font-semibold text-ink">{dd}</dd>
                 </div>
               ))}
             </dl>
           </Reveal>
-          <Reveal delay={0.08} className="card grid content-start gap-4 px-[30px] py-8">
+          <Reveal className="card grid content-start gap-4 px-[30px] py-8">
             <span className="eyebrow">{c.audit.bankers}</span>
             <ul className="gap-8 sm:columns-2">
               {site.bankers.map((b) => (
-                <li key={b} className="break-inside-avoid border-b border-line py-2.5 text-[15px]">
+                <li key={b} className="break-inside-avoid border-b border-line py-2.5 text-[16.5px]">
                   {b}
                 </li>
               ))}

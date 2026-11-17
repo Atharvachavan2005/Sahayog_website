@@ -1,6 +1,15 @@
+import {
+  DeviceMobileIcon,
+  DoorOpenIcon,
+  HandCoinsIcon,
+  SealCheckIcon,
+  ShieldCheckIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/motion/Reveal";
-import { localize, t, type Lang } from "@/i18n";
-import { pad2 } from "@/lib/utils";
+import { t, type Lang } from "@/i18n";
+
+const ICONS = [SealCheckIcon, ShieldCheckIcon, DeviceMobileIcon, HandCoinsIcon, DoorOpenIcon, UsersThreeIcon];
 
 const REASONS = [
   {
@@ -48,20 +57,22 @@ const REASONS = [
 ];
 
 export default function WhyUs({ lang }: { lang: Lang }) {
-  const reasons = localize(REASONS, lang);
   return (
-    <div className="grid border-t border-line-dark md:grid-cols-2 md:gap-x-16 xl:grid-cols-3">
-      {reasons.map((r, i) => (
-        <Reveal
-          key={r.title}
-          delay={(i % 3) * 0.06}
-          className="grid grid-cols-[56px_1fr] gap-x-[18px] gap-y-2 border-b border-line-dark pb-9 pt-[34px]"
-        >
-          <span className="font-serif text-[34px] italic leading-none text-gold">{pad2(i + 1)}</span>
-          <h3 className="text-[1.2rem] font-bold leading-[1.3] tracking-[-0.015em] text-white">{r.title}</h3>
-          <p className="col-start-2 text-[15.5px] text-on-dark-muted">{r.text}</p>
-        </Reveal>
-      ))}
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {REASONS.map((r, i) => {
+        const IconCmp = ICONS[i];
+        return (
+          <Reveal key={r.title.en} className="card flex gap-4 p-6">
+            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-tint text-indigo">
+              <IconCmp size={30} weight="duotone" />
+            </span>
+            <div className="grid gap-1.5">
+              <h3 className="text-[1.2rem] font-extrabold leading-snug text-ink">{r.title[lang]}</h3>
+              <p className="text-[16.5px] text-muted">{r.text[lang]}</p>
+            </div>
+          </Reveal>
+        );
+      })}
     </div>
   );
 }

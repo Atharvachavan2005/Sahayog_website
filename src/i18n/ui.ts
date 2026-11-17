@@ -13,16 +13,22 @@ const raw = {
   brandSubFull: t("Co-op. Credit Society Ltd., Mumbai", "को-ऑपरेटिव्ह क्रेडिट सोसायटी लि., मुंबई"),
   skip: t("Skip to content", "मुख्य मजकुराकडे जा"),
   callUs: t("Call us", "संपर्क करा"),
+  callNow: t("Call Now", "फोन करा"),
+  headOffice: t("Head Office", "मुख्य कार्यालय"),
+  bar: {
+    label: t("Quick actions", "त्वरित सेवा"),
+    call: t("Call", "फोन"),
+    rates: t("Interest Rates", "व्याजदर"),
+    branches: t("Branches", "शाखा"),
+    help: t("Ask / Help", "मदत"),
+  },
   openMenu: t("Open menu", "मेनू उघडा"),
   closeMenu: t("Close menu", "मेनू बंद करा"),
   headOfficeShort: t("Head Office · Kurar, Malad (East)", "मुख्य कार्यालय · कुरार, मालाड (पूर्व)"),
   language: t("Language", "भाषा"),
   switchTo: t("मराठी मध्ये पहा", "View in English"),
   breadcrumbHome: t("Home", "मुख्यपृष्ठ"),
-  directions: t("Directions", "नकाशा"),
-  upToPa: t("Up to, per annum", "कमाल, वार्षिक"),
-  in90: t("in 90 months", "90 महिन्यांत"),
-  on7900: t("on ₹7,900 · 36 months", "₹7,900 वर · 36 महिने"),
+  directions: t("Get Directions", "नकाशावर मार्ग पहा"),
   perMonth: t("per month", "दरमहा"),
   footer: {
     about: t(
@@ -30,9 +36,11 @@ const raw = {
       "1985 पासून मुंबईतील कुटुंबे, व्यापारी आणि ज्येष्ठ नागरिकांची सेवा करणारी सभासदांच्या मालकीची सहकारी पतसंस्था. संस्थापक — श्री. श्रीपाद विनायक लोटलीकर."
     ),
     regNo: t("Reg. No.", "नोंदणी क्र."),
-    explore: t("Explore", "पृष्ठे"),
+    explore: t("Quick Links", "महत्त्वाच्या लिंक्स"),
+    depCalc: t("Deposit Calculator", "ठेव कॅल्क्युलेटर"),
+    emiCalc: t("Loan EMI Calculator", "कर्ज हप्ता कॅल्क्युलेटर"),
     branches: t("Branches", "शाखा"),
-    headOffice: t("Head Office", "मुख्य कार्यालय"),
+    headOffice: t("Contact Us", "संपर्क"),
     rights: t("All rights reserved.", "सर्व हक्क राखीव."),
     ratesNote: t(
       "Interest rates are subject to change. Please confirm current rates at your branch.",
@@ -99,7 +107,10 @@ const raw = {
     message: t("Message", "संदेश"),
     placeholder: t("How can we help you?", "आम्ही तुमची कशी मदत करू शकतो?"),
     send: t("Send enquiry", "चौकशी पाठवा"),
-    sent: t("Your email app should now be open.", "तुमचे ईमेल ॲप आता उघडले असेल."),
+    sent: t(
+      "Your email app should now open with the message ready — just press Send. If it did not open, please call us on",
+      "तुमचे ईमेल ॲप संदेशासह उघडेल — फक्त 'Send' दाबा. ॲप उघडले नसल्यास कृपया या नंबरवर फोन करा:"
+    ),
     topics: [
       t("Deposits", "ठेव योजना"),
       t("Loans", "कर्ज योजना"),

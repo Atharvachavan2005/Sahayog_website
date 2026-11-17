@@ -7,7 +7,7 @@ type Item = { id: string; label: string };
 
 /**
  * Sticky pill navigation that highlights the section currently in view.
- * It slides up to the top of the screen when the site header hides.
+ * It sits right under the sticky site header (72px, 80px on desktop).
  */
 export default function SchemeNav({ items }: { items: Item[] }) {
   const [active, setActive] = useState(items[0]?.id);
@@ -47,7 +47,7 @@ export default function SchemeNav({ items }: { items: Item[] }) {
   return (
     <nav
       aria-label="Deposit schemes"
-      className="sticky top-[70px] z-20 border-b border-line bg-cream/90 backdrop-blur-lg transition-[top] duration-500 ease-[var(--ease-soft)] [html[data-header=hidden]_&]:top-0"
+      className="sticky top-[72px] z-20 border-b border-line bg-white lg:top-[80px]"
     >
       <div className="container-x">
         <div ref={listRef} className="no-scrollbar flex gap-1.5 overflow-x-auto py-3">
@@ -57,8 +57,8 @@ export default function SchemeNav({ items }: { items: Item[] }) {
               href={`#${it.id}`}
               aria-current={active === it.id ? "true" : undefined}
               className={cn(
-                "shrink-0 rounded-full px-4 py-[9px] text-[14px] font-semibold transition-colors duration-300",
-                active === it.id ? "bg-ink text-white" : "text-muted hover:bg-sand hover:text-ink"
+                "shrink-0 rounded-full px-4 py-2 text-[16px] font-bold transition-colors",
+                active === it.id ? "bg-indigo text-white" : "text-ink hover:bg-tint"
               )}
             >
               {it.label}

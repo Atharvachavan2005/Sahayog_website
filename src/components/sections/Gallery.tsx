@@ -28,7 +28,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
     <>
       <div className="grid grid-cols-2 gap-3.5 lg:auto-rows-[220px] lg:grid-cols-4">
         {photos.map((p, i) => (
-          <Reveal key={p.src} delay={i * 0.05} className={cn("relative", SPANS[i])}>
+          <Reveal key={p.src} className={cn("relative", SPANS[i])}>
             <button
               type="button"
               onClick={() => setIndex(i)}

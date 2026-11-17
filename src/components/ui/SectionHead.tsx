@@ -15,61 +15,43 @@ type Props = {
 };
 
 export default function SectionHead({ eyebrow, title, lead, aside, align = "split", dark, id, className }: Props) {
-  if (align === "center") {
-    return (
-      <div className={cn("mb-[clamp(44px,6vw,72px)] grid justify-items-center gap-5 text-center", className)}>
-        <Reveal>
-          <span className={cn("eyebrow", dark && "eyebrow-light")}>{eyebrow}</span>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 id={id} className={cn("heading", dark ? "text-white" : "text-ink")}>
-            {title}
-          </h2>
-        </Reveal>
-        {lead && (
-          <Reveal delay={0.1}>
-            <p className={cn("lead mx-auto", dark && "lead-light")}>{lead}</p>
-          </Reveal>
-        )}
-      </div>
-    );
-  }
-
+  const center = align === "center";
   return (
-    <div
+    <Reveal
       className={cn(
-        "mb-[clamp(44px,6vw,72px)] grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-[60px]",
+        "mb-[clamp(32px,4vw,52px)] grid gap-3",
+        center ? "justify-items-center text-center" : "lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-x-14",
         className
       )}
     >
-      <Reveal>
+      <div className={cn("grid gap-2", center && "justify-items-center")}>
         <span className={cn("eyebrow", dark && "eyebrow-light")}>{eyebrow}</span>
-        <h2 id={id} className={cn("heading mt-[18px]", dark ? "text-white" : "text-ink")}>
+        <h2 id={id} className={cn("heading", dark ? "text-white" : "text-ink")}>
           {title}
         </h2>
-      </Reveal>
+      </div>
       {(lead || aside) && (
-        <Reveal delay={0.1} className="grid gap-4">
-          {lead && <p className={cn("lead", dark && "lead-light")}>{lead}</p>}
+        <div className={cn("grid gap-3", center && "justify-items-center")}>
+          {lead && <p className={cn("lead", center && "mx-auto", dark && "lead-light")}>{lead}</p>}
           {aside}
-        </Reveal>
+        </div>
       )}
-    </div>
+    </Reveal>
   );
 }
 
-/** Italic serif accent word inside headings. */
-export function Accent({ children, gold }: { children: ReactNode; gold?: boolean }) {
-  return <span className={cn("accent", gold && "text-gold")}>{children}</span>;
+/** One highlighted phrase inside a heading. `light` is for dark backgrounds. */
+export function Accent({ children, light }: { children: ReactNode; light?: boolean }) {
+  return <span className={light ? "accent-light" : "accent"}>{children}</span>;
 }
 
-/** Builds a headline with one italic accent phrase: [before, accent, after]. */
-export function accented(parts: readonly string[], gold = false) {
+/** Builds a headline with one highlighted phrase: [before, accent, after]. */
+export function accented(parts: readonly string[], light = false) {
   const [before, accent, after = ""] = parts;
   return (
     <>
       {before}
-      <Accent gold={gold}>{accent}</Accent>
+      <Accent light={light}>{accent}</Accent>
       {after}
     </>
   );

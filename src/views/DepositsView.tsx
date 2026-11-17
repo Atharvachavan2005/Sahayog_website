@@ -1,7 +1,7 @@
 import { InfoIcon } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Buttons";
-import SectionHead, { Accent, accented } from "@/components/ui/SectionHead";
+import SectionHead, { accented } from "@/components/ui/SectionHead";
 import PageHero from "@/components/sections/PageHero";
 import SchemeNav from "@/components/sections/SchemeNav";
 import RateTable from "@/components/sections/RateTable";
@@ -11,7 +11,7 @@ import { DepositCalculator } from "@/components/sections/Calculators";
 import { getSite } from "@/data/site";
 import { localize, lp, t, type Lang } from "@/i18n";
 import { getUi } from "@/i18n/ui";
-import { fmtPhone, pad2, telHref } from "@/lib/utils";
+import { fmtPhone, telHref } from "@/lib/utils";
 
 const COPY = {
   crumb: t("Deposits", "ठेव योजना"),
@@ -120,48 +120,40 @@ export default function DepositsView({ lang }: { lang: Lang }) {
       <PageHero
         lang={lang}
         crumb={c.crumb}
-        image="/img/photos/family.webp"
-        imagePosition="50% 35%"
-        lines={[
-          c.hero[0],
-          <span key="l2">
-            <Accent gold>{c.hero[1]}</Accent>
-            {c.hero[2]}
-          </span>,
-        ]}
+        image="/img/photos/women-group.webp"
+        imagePosition="50% 40%"
+        title={accented([`${c.hero[0]} `, c.hero[1], c.hero[2]])}
         lead={c.heroLead}
       />
 
       <SchemeNav items={navItems} />
 
-      <section className="pb-[clamp(84px,10vw,150px)] pt-[clamp(48px,6vw,80px)]">
+      <section className="pb-[clamp(56px,7vw,96px)] pt-[clamp(32px,4vw,56px)]">
         <div className="container-x">
-          <Reveal className="card flex items-start gap-3.5 px-5 py-[18px] text-[14.5px] text-muted">
-            <InfoIcon size={20} weight="duotone" className="mt-px shrink-0 text-saffron" />
+          <Reveal className="flex items-start gap-3 rounded-[var(--radius-card)] border-2 border-saffron/40 bg-saffron/10 px-5 py-4 text-[16px] text-ink">
+            <InfoIcon size={24} weight="fill" className="mt-0.5 shrink-0 text-saffron" />
             {c.notice}
           </Reveal>
 
           <div className="mt-[clamp(24px,3vw,40px)]">
-            {site.deposits.map((d, i) => (
+            {site.deposits.map((d) => (
               <article
                 key={d.id}
                 id={d.id}
-                className="grid scroll-mt-36 gap-7 border-t border-line py-[clamp(44px,5vw,64px)] first:border-t-0 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16"
+                className="grid scroll-mt-40 gap-6 border-t border-line py-[clamp(36px,4vw,56px)] first:border-t-0 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14"
               >
-                <Reveal className="grid min-w-0 gap-3.5">
-                  <span className="text-[13px] font-bold tracking-[0.1em] text-crimson">
-                    {pad2(i + 1)} — {d.tag}
-                  </span>
-                  <h2 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{d.name}</h2>
+                <Reveal className="grid min-w-0 content-start gap-3">
+                  <span className="w-fit rounded-full bg-tint px-3 py-1 text-[15px] font-bold text-indigo">{d.tag}</span>
+                  <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight text-ink">{d.name}</h2>
                   <p className="text-muted">{d.summary}</p>
                   {d.note && (
-                    <p className="flex w-fit items-start gap-2.5 rounded-[10px] bg-saffron/12 px-3.5 py-2.5 text-[14px] text-ink">
-                      <InfoIcon size={16} weight="bold" className="mt-[3px] shrink-0 text-saffron" />
+                    <p className="flex w-fit items-start gap-2.5 rounded-[10px] bg-saffron/12 px-4 py-3 text-[16px] font-semibold text-ink">
+                      <InfoIcon size={20} weight="fill" className="mt-0.5 shrink-0 text-saffron" />
                       {d.note}
                     </p>
                   )}
                 </Reveal>
-                <Reveal delay={0.1} className="min-w-0">
+                <Reveal className="min-w-0">
                   <RateTable cols={d.cols} rows={d.rows} />
                 </Reveal>
               </article>
@@ -171,39 +163,29 @@ export default function DepositsView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Doorstep */}
-      <section id="doorstep" className="section-y scroll-mt-32 bg-ink text-on-dark" aria-labelledby="door-title">
+      <section id="doorstep" className="section-y scroll-mt-40 bg-cream" aria-labelledby="door-title">
         <div className="container-x grid items-start gap-[clamp(40px,6vw,96px)] lg:grid-cols-2">
           <div className="grid gap-6">
+            <span className="eyebrow">{c.door.eyebrow}</span>
+            <h2 id="door-title" className="heading text-ink">
+              {accented(c.door.title)}
+            </h2>
+            <p className="lead">{c.door.lead}</p>
             <Reveal>
-              <span className="eyebrow eyebrow-light">{c.door.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="door-title" className="heading text-white">
-                {accented(c.door.title, true)}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="lead lead-light">{c.door.lead}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <ButtonLink href={lp(lang, "/contact/")} variant="light" arrow>
+              <ButtonLink href={lp(lang, "/contact/")} arrow>
                 {c.door.cta}
               </ButtonLink>
             </Reveal>
           </div>
-          <div className="grid gap-[18px]">
-            {site.doorstep.map((d, i) => (
-              <Reveal
-                key={d.id}
-                delay={i * 0.1}
-                className="grid gap-4 rounded-[var(--radius-card)] bg-white/6 p-[30px] shadow-[inset_0_0_0_1px_var(--color-line-dark)]"
-              >
-                <h3 className="text-[1.3rem] font-bold tracking-[-0.02em] text-white">{d.name}</h3>
-                <p className="text-on-dark-muted">{d.summary}</p>
+          <div className="grid gap-4">
+            {site.doorstep.map((d) => (
+              <Reveal key={d.id} className="card grid gap-3 p-6">
+                <h3 className="text-[1.3rem] font-extrabold text-ink">{d.name}</h3>
+                <p className="text-muted">{d.summary}</p>
                 <div className="flex flex-wrap gap-2.5">
                   {d.rows.map(([period, rate]) => (
-                    <span key={period} className="inline-flex items-baseline gap-2.5 rounded-xl bg-white/6 px-4 py-2.5 text-[14px] text-on-dark-muted">
-                      {period} <b className="tnum text-[20px] tracking-[-0.02em] text-gold">{rate}</b>
+                    <span key={period} className="inline-flex items-baseline gap-2.5 rounded-[10px] bg-sand px-4 py-2.5 text-[16px] font-semibold text-ink">
+                      {period} <b className="tnum text-[21px] text-crimson">{rate}</b>
                     </span>
                   ))}
                 </div>
@@ -214,71 +196,60 @@ export default function DepositsView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Calculator */}
-      <section id="calculator" className="section-y scroll-mt-32 bg-paper" aria-labelledby="calc-title">
+      <section id="calculator" className="section-y scroll-mt-40" aria-labelledby="calc-title">
         <div className="container-x">
           <SectionHead align="center" id="calc-title" eyebrow={c.calc.eyebrow} title={accented(c.calc.title)} lead={c.calc.lead} />
-          <Reveal>
-            <DepositCalculator />
-          </Reveal>
+          <DepositCalculator />
         </div>
       </section>
 
       {/* Getting started */}
-      <section className="section-y" aria-labelledby="open-title">
+      <section id="open" className="section-y scroll-mt-40 bg-cream" aria-labelledby="open-title">
         <div className="container-x grid items-start gap-[clamp(40px,6vw,96px)] lg:grid-cols-2">
           <div className="grid gap-6">
-            <Reveal>
-              <span className="eyebrow">{c.open.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="open-title" className="heading text-ink">
-                {accented(c.open.title)}
-              </h2>
-            </Reveal>
-            <div className="mt-2 grid gap-7">
+            <span className="eyebrow">{c.open.eyebrow}</span>
+            <h2 id="open-title" className="heading text-ink">
+              {accented(c.open.title)}
+            </h2>
+            <ol className="mt-2 grid gap-5">
               {c.open.steps.map((s, i) => (
-                <Reveal key={s.t} delay={0.1 + i * 0.06} className="grid gap-2 border-t-2 border-ink pt-[22px]">
-                  <b className="text-[13px] font-extrabold uppercase tracking-[0.1em] text-crimson">
-                    {c.open.step} {pad2(i + 1)}
-                  </b>
-                  <h3 className="text-[1.15rem] font-bold tracking-[-0.015em] text-ink">{s.t}</h3>
-                  <p className="text-[15px] text-muted">{s.d}</p>
-                </Reveal>
+                <li key={s.t} className="grid grid-cols-[52px_1fr] gap-4">
+                  <span className="tnum grid size-[52px] place-items-center rounded-full bg-indigo text-[22px] font-extrabold text-white">
+                    <span className="sr-only">{c.open.step} </span>
+                    {i + 1}
+                  </span>
+                  <div className="grid gap-1">
+                    <h3 className="text-[1.2rem] font-extrabold text-ink">{s.t}</h3>
+                    <p className="text-muted">{s.d}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
-          <Reveal delay={0.1} className="card grid content-start gap-4 px-[30px] py-8 lg:sticky lg:top-40">
+          <Reveal id="documents" className="card scroll-mt-40 grid content-start gap-4 border-2 border-indigo p-7">
             <span className="eyebrow">{getUi(lang).kycTitle}</span>
-            <h3 className="text-[1.5rem] font-bold tracking-[-0.02em] text-ink">{c.open.kycTitle}</h3>
+            <h3 className="text-[1.5rem] font-extrabold text-ink">{c.open.kycTitle}</h3>
             <ul className="checklist">
               {site.kyc.map((k) => (
                 <li key={k}>{k}</li>
               ))}
             </ul>
-            <p className="text-[13px] text-muted">{c.open.kycNote}</p>
+            <p className="text-[15px] text-muted">{c.open.kycNote}</p>
           </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="section-y bg-paper" aria-labelledby="faq-title">
+      <section className="section-y" aria-labelledby="faq-title">
         <div className="container-x grid items-start gap-[clamp(40px,6vw,96px)] lg:grid-cols-[0.8fr_1.2fr]">
           <div className="grid gap-6">
-            <Reveal>
-              <span className="eyebrow">{c.faq.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="faq-title" className="heading text-ink">
-                {accented(c.faq.title)}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="lead">{c.faq.lead}</p>
-            </Reveal>
+            <span className="eyebrow">{c.faq.eyebrow}</span>
+            <h2 id="faq-title" className="heading text-ink">
+              {accented(c.faq.title)}
+            </h2>
+            <p className="lead">{c.faq.lead}</p>
           </div>
-          <Reveal delay={0.1}>
-            <Faq items={c.faq.items} />
-          </Reveal>
+          <Faq items={c.faq.items} />
         </div>
       </section>
 
@@ -288,7 +259,7 @@ export default function DepositsView({ lang }: { lang: Lang }) {
         actions={
           <>
             <ButtonLink href={telHref(mainPhone)}>
-              {c.cta.call} {fmtPhone(mainPhone)}
+              {c.cta.call} <span className="tnum">{fmtPhone(mainPhone)}</span>
             </ButtonLink>
             <ButtonLink href={lp(lang, "/contact/")} variant="ghost">
               {c.cta.branch}

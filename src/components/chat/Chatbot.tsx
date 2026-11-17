@@ -12,6 +12,7 @@ import { chipQuery, reply, welcome, type Reply } from "./engine";
 type Msg = { id: number; from: "bot" | "user"; html?: string; text?: string };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+export const OPEN_CHAT_EVENT = "sahayog:open-chat";
 
 export default function Chatbot() {
   const router = useRouter();
@@ -57,6 +58,13 @@ export default function Chatbot() {
     setOpen(true);
     if (msgs.length === 0) botSay(welcome(lang)); // greet on first open
   };
+
+  // The phone bottom bar opens the chat through this event.
+  // No deps: re-subscribes each render so the handler always sees the latest messages.
+  useEffect(() => {
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -108,17 +116,15 @@ export default function Chatbot() {
             onClick={openChat}
             aria-controls="chat"
             aria-expanded={open}
-            initial={{ y: 120 }}
-            animate={{ y: 0, transition: { duration: 0.8, ease: EASE, delay: 1.2 } }}
-            exit={{ y: 120, transition: { duration: 0.35 } }}
-            className="fixed bottom-4 right-4 z-[150] inline-flex [html[data-menu=open]_&]:hidden h-[60px] items-center gap-3 rounded-full bg-ink pl-2 pr-2 text-[15px] font-bold text-white shadow-[0_18px_40px_-12px_rgb(16_19_58/0.6)] transition-colors hover:bg-ink-2 sm:bottom-[22px] sm:right-[22px] sm:pr-[22px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed bottom-6 right-6 z-[150] hidden h-14 items-center gap-2.5 rounded-full bg-indigo pl-1.5 pr-5 text-[16px] font-bold text-white shadow-[0_10px_30px_-10px_rgb(16_19_58/0.6)] transition-colors hover:bg-indigo-dk lg:inline-flex"
           >
-            <span className="relative grid size-11 place-items-center rounded-full bg-crimson">
-              <ChatCircleTextIcon size={22} weight="fill" />
-              <span className="absolute right-px top-px size-[11px] rounded-full border-2 border-ink bg-[#3fd07f]" />
+            <span className="grid size-11 place-items-center rounded-full bg-crimson">
+              <ChatCircleTextIcon size={24} weight="fill" />
             </span>
-            <span className="hidden sm:inline">{ui.open}</span>
-            <span className="sr-only sm:hidden">{ui.openSr}</span>
+            {ui.open}
           </motion.button>
         )}
       </AnimatePresence>
@@ -134,13 +140,13 @@ export default function Chatbot() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.5, ease: EASE }}
             style={{ transformOrigin: "bottom right" }}
-            className="fixed bottom-4 right-4 z-[160] flex h-[min(640px,calc(100dvh-32px))] w-[min(410px,calc(100vw-32px))] flex-col overflow-hidden rounded-3xl bg-paper shadow-[0_40px_100px_-24px_rgb(12_14_44/0.55),0_0_0_1px_var(--color-line)] sm:bottom-[22px] sm:right-[22px]"
+            className="fixed inset-x-2 bottom-2 top-2 z-[160] flex flex-col overflow-hidden rounded-2xl bg-paper shadow-[0_30px_80px_-20px_rgb(12_14_44/0.55),0_0_0_1px_var(--color-line)] sm:inset-x-auto sm:right-6 sm:top-auto sm:bottom-6 sm:h-[min(660px,calc(100dvh-48px))] sm:w-[420px]"
           >
-            <header className="flex items-center gap-3 bg-ink py-4 pl-[18px] pr-4 text-white">
+            <header className="flex items-center gap-3 bg-indigo py-3.5 pl-4 pr-3 text-white">
               <Image src="/img/logo.png" alt="" width={42} height={42} className="size-[42px] rounded-full bg-white" />
               <div className="grid flex-1 leading-tight">
-                <b className="text-[15.5px]">{ui.title}</b>
-                <span className="inline-flex items-center gap-1.5 text-[12.5px] text-on-dark-muted before:size-[7px] before:rounded-full before:bg-[#3fd07f]">
+                <b className="text-[17px]">{ui.title}</b>
+                <span className="text-[14px] text-on-dark-muted">
                   {ui.subtitle}
                 </span>
               </div>
@@ -151,15 +157,14 @@ export default function Chatbot() {
                   fabRef.current?.focus();
                 }}
                 aria-label={ui.close}
-                className="grid size-[38px] place-items-center rounded-full transition-colors hover:bg-white/12"
+                className="grid size-12 place-items-center rounded-full transition-colors hover:bg-white/15"
               >
-                <XIcon size={18} />
+                <XIcon size={24} weight="bold" />
               </button>
             </header>
 
             <div
               ref={bodyRef}
-              data-lenis-prevent
               aria-live="polite"
               onClick={onBodyClick}
               className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-cream px-4 pb-2 pt-5"
@@ -172,8 +177,8 @@ export default function Chatbot() {
                   transition={{ duration: 0.45, ease: EASE }}
                   className={
                     m.from === "user"
-                      ? "max-w-[88%] self-end rounded-[18px] rounded-br-md bg-ink px-[15px] py-3 text-[14.5px] leading-[1.55] text-white"
-                      : "chat-rich max-w-[88%] self-start rounded-[18px] rounded-bl-md bg-paper px-[15px] py-3 text-[14.5px] leading-[1.55] shadow-[0_0_0_1px_var(--color-line)]"
+                      ? "max-w-[88%] self-end rounded-[16px] rounded-br-md bg-indigo px-4 py-3 text-[16px] leading-[1.55] text-white"
+                      : "chat-rich max-w-[92%] self-start rounded-[16px] rounded-bl-md bg-paper px-4 py-3 text-[16px] leading-[1.6] shadow-[0_0_0_1px_var(--color-line)]"
                   }
                   {...(m.html ? { dangerouslySetInnerHTML: { __html: m.html } } : { children: m.text })}
                 />
@@ -204,7 +209,7 @@ export default function Chatbot() {
                       key={c}
                       type="button"
                       onClick={() => ask(c, chipQuery(c))}
-                      className="rounded-full bg-paper px-3.5 py-2 text-[13.5px] font-semibold text-ink shadow-[inset_0_0_0_1.5px_var(--color-line-strong)] transition-colors hover:bg-ink hover:text-white hover:shadow-none"
+                      className="min-h-11 rounded-full border-2 border-indigo bg-paper px-4 py-2 text-[15px] font-bold text-indigo transition-colors hover:bg-indigo hover:text-white"
                     >
                       {c}
                     </button>
@@ -224,7 +229,7 @@ export default function Chatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={200}
                 placeholder={ui.placeholder}
-                className="h-12 min-w-0 flex-1 rounded-full border-[1.5px] border-line-strong bg-cream px-4 text-[15px] focus:border-ink focus:outline-none"
+                className="h-12 min-w-0 flex-1 rounded-full border-2 border-line-strong bg-cream px-4 text-[16px] focus:border-indigo focus:outline-none"
               />
               <button
                 type="submit"
@@ -234,7 +239,7 @@ export default function Chatbot() {
                 <PaperPlaneRightIcon size={18} weight="fill" />
               </button>
             </form>
-            <p className="bg-paper px-3 pb-2.5 text-center text-[11.5px] text-muted">
+            <p className="bg-paper px-3 pb-2.5 text-center text-[13px] text-muted">
               {ui.disclaimer}
             </p>
           </motion.section>

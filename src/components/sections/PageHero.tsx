@@ -2,57 +2,37 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CaretRightIcon } from "@phosphor-icons/react/ssr";
-import { FadeUp, Line } from "@/components/motion/Reveal";
 import { lp, type Lang } from "@/i18n";
 import { getUi } from "@/i18n/ui";
 
 type Props = {
   lang: Lang;
   crumb: string;
-  lines: ReactNode[];
+  title: ReactNode;
   lead: string;
   image: string;
   imagePosition?: string;
 };
 
-export default function PageHero({ lang, crumb, lines, lead, image, imagePosition = "50% 50%" }: Props) {
+/** Page banner: breadcrumb, title and summary, with a supporting photo on wide screens. */
+export default function PageHero({ lang, crumb, title, lead, image, imagePosition = "50% 50%" }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink pb-[clamp(64px,8vw,110px)] pt-[calc(84px+clamp(70px,10vw,130px))] text-white">
-      <div className="absolute inset-0 -z-20">
-        <Image
-          src={image}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="animate-kenburns object-cover"
-          style={{ objectPosition: imagePosition }}
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(12_14_44/0.95)_0%,rgb(12_14_44/0.78)_50%,rgb(12_14_44/0.45)_100%)]"
-      />
-      <div className="container-x">
-        <FadeUp>
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2.5 text-[13.5px] text-white/60">
-            <Link href={lp(lang, "/")} className="hover:text-white">
+    <section className="border-b border-line bg-cream">
+      <div className="container-x grid items-center gap-8 py-[clamp(32px,5vw,64px)] lg:grid-cols-[1.3fr_0.7fr]">
+        <div>
+          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[15px] text-muted">
+            <Link href={lp(lang, "/")} className="font-semibold text-indigo hover:underline">
               {getUi(lang).breadcrumbHome}
             </Link>
-            <CaretRightIcon size={12} />
+            <CaretRightIcon size={14} weight="bold" />
             <span aria-current="page">{crumb}</span>
           </nav>
-        </FadeUp>
-        <h1 className="display max-w-[16ch] text-[clamp(2.5rem,5.6vw,4.8rem)]">
-          {lines.map((l, i) => (
-            <Line key={i} delay={0.1 + i * 0.12}>
-              {l}
-            </Line>
-          ))}
-        </h1>
-        <FadeUp delay={0.45}>
-          <p className="lead mt-6 text-white/76">{lead}</p>
-        </FadeUp>
+          <h1 className="display text-ink">{title}</h1>
+          <p className="lead mt-4">{lead}</p>
+        </div>
+        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-sand lg:block">
+          <Image src={image} alt="" fill sizes="30vw" className="object-cover" style={{ objectPosition: imagePosition }} />
+        </div>
       </div>
     </section>
   );

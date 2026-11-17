@@ -1,38 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Instrument_Serif, Manrope, Tiro_Devanagari_Marathi } from "next/font/google";
+import { Mukta } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import SmoothScroll from "@/components/layout/SmoothScroll";
+import MobileBar from "@/components/layout/MobileBar";
+import MotionPrefs from "@/components/layout/MotionPrefs";
 import Chatbot from "@/components/chat/Chatbot";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-// Devanagari faces for Marathi. They sit after the Latin fonts in the font
-// stack, so the browser uses them only for Marathi characters.
-const anek = Anek_Devanagari({
-  subsets: ["devanagari"],
-  variable: "--font-anek",
-  display: "swap",
-});
-
-const tiro = Tiro_Devanagari_Marathi({
-  subsets: ["devanagari"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-tiro",
+// One family for English and Marathi, so both languages look the same and read
+// easily at large sizes. Designed by Ek Type for Indian scripts.
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-mukta",
   display: "swap",
 });
 
@@ -55,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10133a",
+  themeColor: "#2e3192",
 };
 
 // Marathi pages live under /mr/. Set <html lang> before first paint so the
@@ -67,18 +47,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${instrument.variable} ${anek.variable} ${tiro.variable}`}
+      // Smooth scrolling is for in-page links only; Next.js jumps instantly between pages.
+      data-scroll-behavior="smooth"
+      className={mukta.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
       </head>
       <body>
-        <SmoothScroll>
+        <MotionPrefs>
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <MobileBar />
           <Chatbot />
-        </SmoothScroll>
+        </MotionPrefs>
       </body>
     </html>
   );

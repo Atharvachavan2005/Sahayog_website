@@ -1,34 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, motion } from "motion/react";
+import { useMemo, useState } from "react";
 import { getSite } from "@/data/site";
 import { getUi } from "@/i18n/ui";
 import { useLang } from "@/i18n/useLang";
 import { rupees } from "@/lib/utils";
 import { NumberField, RangeSlider, Segmented, SelectField } from "@/components/ui/Controls";
-
-/* Smoothly tweens a rupee amount whenever it changes. */
-function AnimatedRupees({ value }: { value: number }) {
-  const ref = useRef<HTMLOutputElement>(null);
-  const prev = useRef(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const controls = animate(prev.current, value, {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => (el.textContent = rupees(v)),
-    });
-    prev.current = value;
-    return () => controls.stop();
-  }, [value]);
-  return (
-    <output ref={ref} aria-live="polite" className="tnum break-words text-[clamp(2.4rem,4.6vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white">
-      {rupees(value)}
-    </output>
-  );
-}
 
 type Row = { label: string; value: string };
 
@@ -51,30 +28,32 @@ function ResultPanel({
 }) {
   const total = principal + interest || 1;
   return (
-    <div className="rings relative isolate grid content-between gap-7 overflow-hidden bg-ink p-[clamp(28px,4vw,48px)] text-on-dark">
-      <div className="grid gap-2">
-        <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-gold">{bigLabel}</span>
-        <AnimatedRupees value={big} />
+    <div className="grid content-between gap-6 bg-indigo p-[clamp(24px,4vw,44px)] text-white">
+      <div className="grid gap-1">
+        <span className="text-[17px] font-bold text-gold">{bigLabel}</span>
+        <output aria-live="polite" className="tnum break-words text-[clamp(2.2rem,4.4vw,3.2rem)] font-extrabold leading-tight">
+          {rupees(big)}
+        </output>
       </div>
       <div>
         <dl className="grid">
           {rows.map((r) => (
-            <div key={r.label} className="tnum flex justify-between gap-4 border-b border-line-dark py-3.5 text-[15px]">
+            <div key={r.label} className="tnum flex justify-between gap-4 border-b border-line-dark py-3 text-[17px]">
               <dt className="text-on-dark-muted">{r.label}</dt>
-              <dd className="text-right font-bold text-white">{r.value}</dd>
+              <dd className="text-right font-bold">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-[22px] flex h-2.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-          <motion.i className="block h-full bg-white" animate={{ width: `${(principal / total) * 100}%` }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} />
-          <motion.i className="block h-full bg-gold" animate={{ width: `${(interest / total) * 100}%` }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} />
+        <div className="mt-5 flex h-3 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+          <i className="block h-full bg-white transition-[width] duration-300" style={{ width: `${(principal / total) * 100}%` }} />
+          <i className="block h-full bg-gold transition-[width] duration-300" style={{ width: `${(interest / total) * 100}%` }} />
         </div>
-        <div className="mt-3 flex gap-5 text-[13px] text-on-dark-muted">
-          <span className="inline-flex items-center gap-2 before:size-2.5 before:rounded-[3px] before:bg-white">{legend[0]}</span>
-          <span className="inline-flex items-center gap-2 before:size-2.5 before:rounded-[3px] before:bg-gold">{legend[1]}</span>
+        <div className="mt-3 flex gap-5 text-[15px] text-on-dark-muted">
+          <span className="inline-flex items-center gap-2 before:size-3 before:rounded-[3px] before:bg-white">{legend[0]}</span>
+          <span className="inline-flex items-center gap-2 before:size-3 before:rounded-[3px] before:bg-gold">{legend[1]}</span>
         </div>
       </div>
-      <p className="text-[12.5px] leading-[1.55] text-on-dark-muted">{note}</p>
+      <p className="text-[14.5px] leading-[1.55] text-on-dark-muted">{note}</p>
     </div>
   );
 }
@@ -86,9 +65,10 @@ export function DepositCalculator() {
   const lang = useLang();
   const ui = getUi(lang).calc;
   const presets = getSite(lang).calcPresets;
-  const [idx, setIdx] = useState("0");
+  // Opens on an everyday scheme and amount; the ₹5 lakh Vishesh Thev is one pick away.
+  const [idx, setIdx] = useState("2");
   const [category, setCategory] = useState<Category>("general");
-  const [amount, setAmount] = useState(500000);
+  const [amount, setAmount] = useState(100000);
 
   const p = presets[Number(idx)];
   const isRd = p.kind === "rd";
@@ -130,8 +110,8 @@ export function DepositCalculator() {
   })();
 
   return (
-    <div className="grid overflow-hidden rounded-[var(--radius-panel)] bg-paper shadow-[inset_0_0_0_1px_var(--color-line),var(--shadow-soft)] lg:grid-cols-[1.15fr_0.85fr]">
-      <div className="grid content-start gap-7 p-[clamp(28px,4vw,48px)]">
+    <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-paper shadow-[var(--shadow-soft)] lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid content-start gap-7 p-[clamp(20px,4vw,44px)]">
         <SelectField
           id="calc-scheme"
           label={ui.scheme}
@@ -159,7 +139,7 @@ export function DepositCalculator() {
           />
           <RangeSlider label={ui.adjust} value={amount} onChange={setAmount} min={min} max={max} step={isRd ? 500 : 5000} />
           {p.min ? (
-            <span className="text-[13px] text-muted">{ui.minimum} {rupees(p.min)}.</span>
+            <span className="text-[15px] font-semibold text-crimson">{ui.minimum} {rupees(p.min)}.</span>
           ) : null}
         </div>
       </div>
@@ -198,8 +178,8 @@ export function EmiCalculator() {
   }, [amount, rate, months]);
 
   return (
-    <div className="grid overflow-hidden rounded-[var(--radius-panel)] bg-paper shadow-[inset_0_0_0_1px_var(--color-line),var(--shadow-soft)] lg:grid-cols-[1.15fr_0.85fr]">
-      <div className="grid content-start gap-7 p-[clamp(28px,4vw,48px)]">
+    <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-paper shadow-[var(--shadow-soft)] lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid content-start gap-7 p-[clamp(20px,4vw,44px)]">
         <div className="grid gap-3.5">
           <NumberField id="emi-amount" label={ui.loanAmount} prefix="₹" step={5000} value={amount} onChange={setAmount} />
           <RangeSlider label={ui.adjustLoan} value={amount} onChange={setAmount} min={10000} max={5000000} step={5000} />
@@ -207,7 +187,7 @@ export function EmiCalculator() {
         <div className="grid gap-3.5">
           <NumberField id="emi-rate" label={ui.rate} suffix={`% ${ui.pa}`} step={0.01} value={rate} onChange={setRate} />
           <RangeSlider label={ui.adjustRate} value={rate} onChange={setRate} min={1} max={24} step={0.01} />
-          <span className="text-[13px] text-muted">
+          <span className="text-[15px] text-muted">
             {ui.goldHint}
           </span>
         </div>

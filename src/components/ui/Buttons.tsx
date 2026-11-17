@@ -3,11 +3,10 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "light" | "ghost" | "outline";
+type Variant = "primary" | "ghost" | "outline";
 
 const variantClass: Record<Variant, string> = {
   primary: "",
-  light: "btn-light",
   ghost: "btn-ghost",
   outline: "btn-outline",
 };

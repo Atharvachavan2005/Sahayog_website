@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { Icon } from "@phosphor-icons/react";
-import { HouseLineIcon, UserCircleIcon, VaultIcon } from "@phosphor-icons/react/ssr";
-import { ImageReveal, Reveal } from "@/components/motion/Reveal";
+import { HouseLineIcon, PhoneIcon, UserCircleIcon, VaultIcon } from "@phosphor-icons/react/ssr";
+import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Buttons";
-import SectionHead, { Accent, accented } from "@/components/ui/SectionHead";
+import SectionHead, { accented } from "@/components/ui/SectionHead";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import { EmiCalculator } from "@/components/sections/Calculators";
@@ -62,6 +62,7 @@ const COPY = {
       "तुम्हाला हव्या असलेल्या कर्जाची पात्रता, व्याजदर आणि कागदपत्रे आमचे शाखा कर्मचारी समजावून सांगतील."
     ),
     call: t("Call", "फोन करा"),
+    ask: t("Call to ask about this loan", "या कर्जाबद्दल फोन करून विचारा"),
     enquiry: t("Send an enquiry", "चौकशी पाठवा"),
   },
 };
@@ -75,6 +76,14 @@ export default function LoansView({ lang }: { lang: Lang }) {
   const withPhoto = others.filter((l) => l.img);
   const textOnly = others.filter((l) => !l.img);
 
+  const pos: Record<string, string> = { vehicle: "50% 35%", business: "35% 35%" };
+  const ask = (
+    <a href={telHref(mainPhone)} className="mt-auto inline-flex items-center gap-2 pt-2 font-bold text-indigo hover:underline">
+      <PhoneIcon size={18} weight="fill" />
+      {c.cta.ask}
+    </a>
+  );
+
   return (
     <>
       <PageHero
@@ -82,43 +91,38 @@ export default function LoansView({ lang }: { lang: Lang }) {
         crumb={c.crumb}
         image="/img/photos/business.webp"
         imagePosition="35% 40%"
-        lines={[
-          c.hero[0],
-          <span key="l2">
-            {c.hero[1]}
-            <Accent gold>{c.hero[2]}</Accent>
-          </span>,
-        ]}
+        title={accented([`${c.hero[0]} ${c.hero[1]}`, c.hero[2]])}
         lead={c.heroLead}
       />
 
       {/* Gold loan spotlight */}
-      <section id="gold" className="section-y scroll-mt-24">
+      <section id="gold" className="section-y">
         <div className="container-x">
-          <Reveal className="grid overflow-hidden rounded-[var(--radius-panel)] bg-ink text-on-dark lg:grid-cols-2">
-            <ImageReveal radius={0} className="relative min-h-[340px] overflow-hidden">
+          <Reveal className="card grid overflow-hidden border-2 border-saffron/50 lg:grid-cols-2">
+            <div className="relative min-h-[260px] bg-sand">
               <Image src="/img/photos/gold-loan.webp" alt={c.gold.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </ImageReveal>
-            <div className="rings relative isolate grid content-center gap-[22px] overflow-hidden p-[clamp(32px,5vw,64px)]">
-              <span className="eyebrow eyebrow-light">{c.gold.eyebrow}</span>
-              <h2 className="heading text-white">{accented(c.gold.title, true)}</h2>
-              <p className="lead lead-light">
+            </div>
+            <div className="grid content-center gap-5 p-[clamp(24px,4vw,52px)]">
+              <span className="eyebrow">{c.gold.eyebrow}</span>
+              <h2 className="heading text-ink">{accented(c.gold.title)}</h2>
+              <p className="lead">
                 {gold.summary} {c.gold.extra}
               </p>
-              <div className="flex flex-wrap items-baseline gap-3.5">
-                <b className="tnum text-[clamp(3.4rem,6vw,5rem)] font-bold leading-none tracking-[-0.05em] text-white">1.08%</b>
-                <span className="text-[15px] text-on-dark-muted">{c.gold.perMonth}</span>
+              <div className="flex flex-wrap items-baseline gap-3 rounded-[var(--radius-card)] bg-cream px-5 py-4">
+                <b className="tnum text-[clamp(2.6rem,5vw,3.6rem)] font-extrabold leading-none text-crimson">1.08%</b>
+                <span className="text-[17px] font-semibold text-ink">{c.gold.perMonth}</span>
               </div>
-              <ul className="checklist checklist-gold">
+              <ul className="checklist">
                 {gold.points!.map((pt) => (
                   <li key={pt}>{pt}</li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-3.5 pt-2">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <ButtonLink href={telHref(mainPhone)}>
-                  {c.gold.call} {fmtPhone(mainPhone)}
+                  <PhoneIcon size={20} weight="fill" />
+                  {c.gold.call} <span className="tnum">{fmtPhone(mainPhone)}</span>
                 </ButtonLink>
-                <ButtonLink href={lp(lang, "/contact/")} variant="ghost">
+                <ButtonLink href={lp(lang, "/contact/")} variant="outline">
                   {c.gold.visit}
                 </ButtonLink>
               </div>
@@ -128,42 +132,44 @@ export default function LoansView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Other loans */}
-      <section className="section-y bg-paper" aria-labelledby="loans-title">
+      <section className="section-y bg-cream" aria-labelledby="loans-title">
         <div className="container-x">
           <SectionHead id="loans-title" eyebrow={c.list.eyebrow} title={accented(c.list.title)} lead={c.list.lead} />
-          <div className="grid gap-[18px] md:grid-cols-2">
-            {withPhoto.map((l, i) => (
-              <Reveal key={l.id} delay={(i % 2) * 0.08} className="h-full">
-                <article id={l.id} className="card card-lift group flex h-full scroll-mt-28 flex-col overflow-hidden">
-                  <div className="relative aspect-[16/8] overflow-hidden bg-sand">
+          <div className="grid gap-5 md:grid-cols-2">
+            {withPhoto.map((l) => (
+              <Reveal key={l.id} className="h-full">
+                <article id={l.id} className="card flex h-full flex-col overflow-hidden">
+                  <div className="relative aspect-[16/8] bg-sand">
                     <Image
                       src={`/img/photos/${l.img}.webp`}
                       alt=""
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-105"
-                      style={{ objectPosition: l.id === "vehicle" ? "50% 35%" : l.id === "business" ? "35% 35%" : "50% 50%" }}
+                      className="object-cover"
+                      style={{ objectPosition: pos[l.id] ?? "50% 50%" }}
                     />
                   </div>
-                  <div className="grid content-start gap-2.5 px-7 pb-7 pt-[26px]">
-                    <h3 className="text-[1.35rem] font-bold tracking-[-0.02em] text-ink">{l.name}</h3>
+                  <div className="flex flex-1 flex-col gap-2 p-6">
+                    <h3 className="text-[1.35rem] font-extrabold text-ink">{l.name}</h3>
                     <p className="text-muted">{l.summary}</p>
+                    {ask}
                   </div>
                 </article>
               </Reveal>
             ))}
           </div>
-          <div className="mt-[18px] grid gap-[18px] md:grid-cols-3">
-            {textOnly.map((l, i) => {
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {textOnly.map((l) => {
               const IconCmp = ICONS[l.id] ?? VaultIcon;
               return (
-                <Reveal key={l.id} delay={i * 0.08} className="h-full">
-                  <article id={l.id} className="card card-lift grid h-full scroll-mt-28 content-start gap-2.5 px-7 pb-7 pt-[26px]">
-                    <span className="mb-2 grid size-[52px] place-items-center rounded-[14px] bg-cream text-crimson">
-                      <IconCmp size={26} weight="duotone" />
+                <Reveal key={l.id} className="h-full">
+                  <article id={l.id} className="card flex h-full flex-col gap-2 p-6">
+                    <span className="mb-1 grid size-14 place-items-center rounded-full bg-tint text-indigo">
+                      <IconCmp size={30} weight="duotone" />
                     </span>
-                    <h3 className="text-[1.35rem] font-bold tracking-[-0.02em] text-ink">{l.name}</h3>
+                    <h3 className="text-[1.35rem] font-extrabold text-ink">{l.name}</h3>
                     <p className="text-muted">{l.summary}</p>
+                    {ask}
                   </article>
                 </Reveal>
               );
@@ -174,30 +180,24 @@ export default function LoansView({ lang }: { lang: Lang }) {
 
       {/* Eligibility */}
       <section className="section-y" aria-labelledby="elig-title">
-        <div className="container-x grid items-start gap-[clamp(40px,6vw,96px)] lg:grid-cols-2">
-          <div className="grid gap-6">
-            <Reveal>
-              <span className="eyebrow">{c.rules.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="elig-title" className="heading text-ink">
-                {accented(c.rules.title)}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <ul className="checklist mt-2">
-                {site.loanRules.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="rounded-[14px] bg-saffron/12 px-5 py-4 text-[14.5px] text-ink">{c.rules.repay}</p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1} className="card grid content-start gap-4 px-[30px] py-8">
+        <div className="container-x grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-2">
+          <Reveal className="grid gap-5">
+            <span className="eyebrow">{c.rules.eyebrow}</span>
+            <h2 id="elig-title" className="heading text-ink">
+              {accented(c.rules.title)}
+            </h2>
+            <ul className="checklist mt-1">
+              {site.loanRules.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <p className="rounded-[var(--radius-card)] border-2 border-saffron/40 bg-saffron/10 px-5 py-4 text-[16px] font-semibold text-ink">
+              {c.rules.repay}
+            </p>
+          </Reveal>
+          <Reveal className="card grid content-start gap-4 border-2 border-indigo p-7">
             <span className="eyebrow">{getUi(lang).kycTitle}</span>
-            <h3 className="text-[1.5rem] font-bold tracking-[-0.02em] text-ink">{c.rules.kycTitle}</h3>
+            <h3 className="text-[1.5rem] font-extrabold text-ink">{c.rules.kycTitle}</h3>
             <ul className="checklist">
               {site.kyc.map((k) => (
                 <li key={k}>{k}</li>
@@ -208,12 +208,10 @@ export default function LoansView({ lang }: { lang: Lang }) {
       </section>
 
       {/* EMI calculator */}
-      <section id="emi" className="section-y scroll-mt-24 bg-paper" aria-labelledby="emi-title">
+      <section id="emi" className="section-y bg-cream" aria-labelledby="emi-title">
         <div className="container-x">
           <SectionHead align="center" id="emi-title" eyebrow={c.emi.eyebrow} title={accented(c.emi.title)} lead={c.emi.lead} />
-          <Reveal>
-            <EmiCalculator />
-          </Reveal>
+          <EmiCalculator />
         </div>
       </section>
 
@@ -223,7 +221,8 @@ export default function LoansView({ lang }: { lang: Lang }) {
         actions={
           <>
             <ButtonLink href={telHref(mainPhone)}>
-              {c.cta.call} {fmtPhone(mainPhone)}
+              <PhoneIcon size={20} weight="fill" />
+              {c.cta.call} <span className="tnum">{fmtPhone(mainPhone)}</span>
             </ButtonLink>
             <ButtonLink href={lp(lang, "/contact/#enquiry")} variant="ghost">
               {c.cta.enquiry}

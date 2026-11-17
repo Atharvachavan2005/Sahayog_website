@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon, MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { MapPinIcon, NavigationArrowIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/motion/Reveal";
 import { getSite } from "@/data/site";
 import { getUi } from "@/i18n/ui";
@@ -12,41 +12,37 @@ export default function BranchGrid({ lang }: { lang: Lang }) {
   const directions = getUi(lang).directions;
 
   return (
-    <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {branches.map((b, i) => (
-        <Reveal key={b.id} delay={(i % 3) * 0.08} className="h-full">
-          <article id={b.id} className="card card-lift flex h-full scroll-mt-32 flex-col gap-4 px-7 pb-[26px] pt-[30px]">
-            <div className="flex items-start justify-between gap-3">
+        <Reveal key={b.id} className="h-full">
+          <article id={b.id} className={cn("card flex h-full flex-col gap-3 p-6", b.main && "border-2 border-indigo")}>
+            <div className="flex items-start gap-3">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-tint text-indigo">
+                <MapPinIcon size={26} weight="fill" />
+              </span>
               <div>
-                <span className={cn("kicker", b.main ? "text-crimson" : "text-muted")}>{b.label}</span>
-                <h3 className="mt-1.5 text-[1.6rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink">{b.name}</h3>
-                <span className="text-[14px] font-semibold text-muted">{b.area}</span>
+                <h3 className="text-[1.45rem] font-extrabold leading-tight text-ink">{b.name}</h3>
+                <span className="text-[15px] font-semibold text-muted">
+                  {b.area} · <span className={b.main ? "text-crimson" : undefined}>{b.label}</span>
+                </span>
               </div>
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cream text-crimson">
-                <MapPinIcon size={20} weight="duotone" />
-              </span>
             </div>
-            <address className="text-[15px] not-italic leading-[1.6]">{b.address}</address>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-[18px] gap-y-2 border-t border-line pt-[18px]">
-              <span className="grid gap-1">
-                {b.phones.map((p) => (
-                  <a
-                    key={p}
-                    href={telHref(p)}
-                    className="tnum inline-flex items-center gap-2.5 text-[16px] font-extrabold tracking-[0.01em] text-ink transition-colors hover:text-crimson"
-                  >
-                    <PhoneIcon size={16} weight="bold" className="text-crimson" />
-                    {fmtPhone(p)}
-                  </a>
-                ))}
-              </span>
+            <address className="text-[16.5px] not-italic leading-[1.6]">{b.address}</address>
+            <div className="mt-auto grid gap-2 pt-2">
+              {b.phones.map((p) => (
+                <a key={p} href={telHref(p)} className="btn min-h-12 w-full text-[18px]">
+                  <PhoneIcon size={20} weight="fill" />
+                  <span className="tnum">{fmtPhone(p)}</span>
+                </a>
+              ))}
               <a
                 href={branchMapUrl(enBranches[i])}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[14px] font-bold text-muted transition-colors hover:text-ink"
+                className="btn btn-outline min-h-12 w-full"
               >
-                {directions} <ArrowSquareOutIcon size={15} />
+                <NavigationArrowIcon size={20} weight="fill" />
+                {directions}
               </a>
             </div>
           </article>
