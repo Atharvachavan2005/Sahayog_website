@@ -98,7 +98,7 @@ const raw = {
   },
   form: {
     title: t("Send us an enquiry", "आम्हाला चौकशी पाठवा"),
-    sub: t("We’ll open your email app with your message ready to send.", "तुमचा संदेश तयार करून तुमचे ईमेल ॲप उघडले जाईल."),
+    sub: t("Fill in this form and our office will call you back.", "हा फॉर्म भरा, आमचे कार्यालय तुम्हाला परत फोन करेल."),
     name: t("Your name", "तुमचे नाव"),
     phone: t("Mobile number", "मोबाईल नंबर"),
     topic: t("Topic", "विषय"),
@@ -107,9 +107,14 @@ const raw = {
     message: t("Message", "संदेश"),
     placeholder: t("How can we help you?", "आम्ही तुमची कशी मदत करू शकतो?"),
     send: t("Send enquiry", "चौकशी पाठवा"),
+    sending: t("Sending…", "पाठवत आहे…"),
     sent: t(
-      "Your email app should now open with the message ready — just press Send. If it did not open, please call us on",
-      "तुमचे ईमेल ॲप संदेशासह उघडेल — फक्त 'Send' दाबा. ॲप उघडले नसल्यास कृपया या नंबरवर फोन करा:"
+      "Thank you! We have received your enquiry and our office will call you back soon. For urgent help, call",
+      "धन्यवाद! तुमची चौकशी आम्हाला मिळाली आहे, आमचे कार्यालय लवकरच तुम्हाला फोन करेल. तातडीच्या मदतीसाठी फोन करा:"
+    ),
+    failed: t(
+      "Sorry, your message could not be sent. Please check your internet and try again, or call us on",
+      "क्षमस्व, संदेश पाठवता आला नाही. कृपया इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा या नंबरवर फोन करा:"
     ),
     topics: [
       t("Deposits", "ठेव योजना"),
