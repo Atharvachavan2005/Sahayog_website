@@ -16,8 +16,8 @@ export const fmtPhone = (p: string) => p.replace(/(\d{5})(\d{5})/, "$1 $2");
 
 export const telHref = (p: string) => `tel:+91${p}`;
 
+// Address only, never the name: other "Sahayog" societies on Maps would hijack a name search.
 export const branchMapUrl = (b: Branch) =>
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent(`Sahayog Co-operative Credit Society ${b.address}`);
+  b.map ?? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.address);
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");

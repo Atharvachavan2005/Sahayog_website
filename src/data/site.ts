@@ -22,7 +22,8 @@ export type DepositSchemeRaw = {
   best?: number;
 };
 
-type BranchRaw = { id: string; name: Tx; label: Tx; area: Tx; address: Tx; phones: string[]; main?: boolean };
+// map: the branch's own Google Maps link once it has a listing; otherwise Directions searches the street address.
+type BranchRaw = { id: string; name: Tx; label: Tx; area: Tx; address: Tx; phones: string[]; main?: boolean; map?: string };
 type LoanRaw = { id: string; name: Tx; summary: Tx; img?: string; points?: Tx[] };
 type PersonRaw = { name: Tx; role: Tx; img?: string; lead?: boolean };
 type CalcPresetRaw = {
@@ -341,6 +342,7 @@ const raw = {
         "बी-१/२, ऋषभ अपार्टमेंट, हवा हिरा पार्क, जैन मंदिराच्या मागे, कुरार व्हिलेज, मालाड (पूर्व), मुंबई – ४०० ०९७"
       ),
       phones: ["8692042272", "9821569215"],
+      map: "https://www.google.com/maps/search/?api=1&query=Sahayog+Co-Operative+Credit+Society+Limited+Hawa+Hira+Park+Kurar+Village+Malad+East+400097",
     },
     {
       id: "charkop",
